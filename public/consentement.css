@@ -1,0 +1,14 @@
+#consentement {
+  box-sizing: border-box; width: min(32rem, calc(100% - 2rem)); max-height: 90vh;
+  overflow: auto; padding: 1.5rem; border: 1px solid #41544a; border-radius: .8rem;
+  background: #fff; color: #202c25; font: 1rem/1.5 system-ui, sans-serif;
+}
+#consentement::backdrop { background: rgb(18 32 25 / 72%); }
+#consentement h2 { margin: 0 0 .7rem; font: bold 1.5rem/1.2 Georgia, serif; }
+#consentement p { margin: .7rem 0; }
+#consentement a { color: #214e3d; text-decoration: underline; }
+#consentement .boutons { display: grid; grid-template-columns: repeat(auto-fit,minmax(8rem,1fr)); gap: .5rem; margin-top: 1rem; }
+#consentement button { min-height: 44px; padding: .5rem; border: 1px solid #214e3d; border-radius: .5rem; background: #214e3d; color: white; font: 600 1rem/1.3 system-ui; cursor: pointer; }
+#consentement label { display: flex; align-items: center; gap: .75rem; padding-block: .75rem; }
+#consentement input { width: 1.3rem; height: 1.3rem; accent-color: #214e3d; }
+#consentement :focus-visible { outline: 3px solid #87451b; outline-offset: 3px; }

@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Organisez vos patrons et suivez vos projets couture.">
   <title>Point par point — Atelier couture</title>
-  <link rel="stylesheet" href="style.css">
-  <script type="module" src="app.mjs"></script>
+
+  <link rel="stylesheet" href="consentement.css">
+  <script defer src="consentement.js"></script>
 </head>
-<body>
+<body data-atelier>
   <a class="skip" href="#contenu">Aller au contenu</a>
   <header class="masthead">
     <div class="wrap top">
@@ -70,8 +71,9 @@
     <noscript><p>Activez JavaScript pour utiliser votre atelier couture.</p></noscript>
   </main>
   <footer class="wrap section-bar">
-    <p>Vos données sont enregistrées dans ce navigateur.</p>
+    <p id="storage-mode"></p>
     <a href="Credits.html">Crédits et propriété intellectuelle</a>
+    <a href="cookies.html#choix" data-choix>Paramétrer vos choix</a>
   </footer>
   <dialog id="editor" aria-labelledby="editor-title">
     <form id="edit-form">

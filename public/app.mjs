@@ -8,12 +8,13 @@ const fields = byId('fields');
 const dateFormat = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long' });
 let data = emptyData();
 let storageReadable = true;
+let temporaryData = emptyData();
 let editor;
 let opener;
 
 function load() {
   try {
-    data = readData(window.localStorage);
+    data = window.atelierPersistant() ? readData(window.localStorage) : temporaryData;
     storageReadable = true;
     byId('storage-error').textContent = '';
   } catch {
@@ -298,7 +299,8 @@ form.addEventListener('submit', event => {
     confirmation = 'Activité enregistrée.';
   }
   try {
-    writeData(window.localStorage, next);
+    if (window.atelierPersistant()) writeData(window.localStorage, next);
+    else temporaryData = next;
   } catch {
     byId('form-error').textContent = 'Enregistrement impossible. Vérifiez l’espace et les paramètres de stockage du navigateur, puis réessayez.';
     return;
@@ -324,7 +326,7 @@ byId('query').addEventListener('input', renderPatterns);
 byId('universe').addEventListener('change', renderPatterns);
 window.addEventListener('hashchange', () => showView(true));
 window.addEventListener('storage', event => {
-  if (event.key !== null && event.key !== storageKey) return;
+  if (!window.atelierPersistant() || (event.key !== null && event.key !== storageKey)) return;
   if (dialog.open) {
     dialog.close();
     byId('message').textContent = 'Les données ont changé dans un autre onglet. Rouvrez le formulaire pour reprendre la saisie.';
@@ -333,6 +335,16 @@ window.addEventListener('storage', event => {
   render();
 });
 
-load();
-render();
+function refreshStorageMode() {
+  if (dialog.open) dialog.close();
+  byId('storage-mode').textContent = window.atelierPersistant()
+    ? 'Votre atelier est enregistré dans ce navigateur.'
+    : 'Atelier temporaire : vos saisies seront perdues en quittant ou en rechargeant cette page.';
+  data = emptyData();
+  load();
+  render();
+}
+
+window.addEventListener('atelier-mode', refreshStorageMode);
+refreshStorageMode();
 showView();
