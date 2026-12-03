@@ -1,0 +1,17 @@
+{
+  "name": "codex-prime",
+  "compatibility_date": "2026-11-29",
+  "assets": {
+    "directory": "./public"
+  },
+  "observability": {
+    "enabled": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "codex-prime-db",
+      "database_id": "e9bbd267-cce8-4c7e-a340-fd43e4377adb"
+    }
+  ]
+}
